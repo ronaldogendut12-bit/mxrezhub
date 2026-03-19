@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mxrez Hub🩲😋</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    color: #fff;
+    flex-direction: column;
+  }
+  #lockScreen, #progressContainer, #surprise {
+    text-align: center;
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 400px;
+    width: 90%;
+  }
+  #lockScreen h2 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+  }
+  input {
+    padding: 10px;
+    font-size: 1rem;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: none;
+    width: 70%;
+  }
+  button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    margin: 10px 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+  }
+  #unlockBtn { background: #ff6b6b; color: #fff; }
+  #unlockBtn:hover { background: #ff4757; }
+  #togglePass { background: #1dd1a1; color: #fff; }
+  #togglePass:hover { background: #10ac84; }
+
+  #progressContainer { display: none; margin-top: 20px; }
+  #progressBarContainer {
+    width: 100%;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  #progressBar {
+    width: 0%;
+    height: 20px;
+    background: #4caf50;
+    transition: width 0.2s;
+  }
+
+  #surprise { display: none; margin-top: 20px; }
+  #surprise a {
+    color: #ffdd59;
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-decoration: none;
+    background: rgba(255,255,255,0.15);
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  @media (max-width:500px){
+    input{width:100%; margin-top:15px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="lockScreen">
+  <h2>Mxrez Hub 👀🩲</h2>
+  <h1>🔒 Enter Password</h1>
+  <input type="password" id="passwordInput" placeholder="Enter password">
+  <button id="togglePass" onclick="togglePassword()">Show</button>
+  <button id="unlockBtn" onclick="checkPassword()">Unlock</button>
+</div>
+
+<div id="progressContainer">
+  <p>Unlocking... <span id="percent">0%</span></p>
+  <div id="progressBarContainer">
+    <div id="progressBar"></div>
+  </div>
+</div>
+
+<div id="surprise">
+  <h1>🎉 Surprise!</h1>
+  <p>Click below to watch video:</p>
+  <a id="videoLink" href="https://www.youtube.com/watch?v=o2d3celPVFE" target="_blank">Buka Video😋🩲</a>
+</div>
+
+<script>
+  const correctPassword = "Mxrez2";
+
+  function togglePassword() {
+    const passInput = document.getElementById("passwordInput");
+    const btn = document.getElementById("togglePass");
+    if (passInput.type === "password") {
+      passInput.type = "text";
+      btn.textContent = "Hide";
+    } else {
+      passInput.type = "password";
+      btn.textContent = "Show";
+    }
+  }
+
+  function checkPassword() {
+    const input = document.getElementById("passwordInput").value;
+    if (input === correctPassword) {
+      document.getElementById("lockScreen").style.display = "none";
+      const progressContainer = document.getElementById("progressContainer");
+      progressContainer.style.display = "block";
+
+      let width = 0;
+      const interval = setInterval(() => {
+        if (width >= 100) {
+          clearInterval(interval);
+          progressContainer.style.display = "none";
+          document.getElementById("surprise").style.display = "block";
+        } else {
+          width++;
+          document.getElementById("progressBar").style.width = width + "%";
+          document.getElementById("percent").textContent = width + "%";
+        }
+      }, 30);
+    } else {
+      alert("❌ Wrong password!");
+    }
+  }
+</script>
+
+</body>
+</html>
